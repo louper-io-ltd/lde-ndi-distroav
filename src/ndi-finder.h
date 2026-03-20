@@ -12,6 +12,7 @@ class NDIFinder {
 public:
 	using Callback = std::function<void(void *)>;
 	static std::vector<std::string> getNDISourceList(Callback callback);
+	static std::vector<std::string> syncGetNDISourceList();
 
 private:
 	static std::vector<std::string> NDISourceList;

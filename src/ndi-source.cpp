@@ -331,6 +331,13 @@ obs_properties_t *ndi_source_getproperties(void *data)
 void ndi_source_getdefaults(obs_data_t *settings)
 {
 	obs_log(LOG_DEBUG, "+ndi_source_getdefaults(…)");
+
+	auto ndi_sources = NDIFinder::syncGetNDISourceList();
+	if (!ndi_sources.empty()) {
+		const char* firstSourceName = ndi_sources.at(0).c_str();
+		obs_data_set_default_string(settings, PROP_SOURCE, firstSourceName);
+	}
+
 	obs_data_set_default_int(settings, PROP_BANDWIDTH, PROP_BW_HIGHEST);
 	obs_data_set_default_int(settings, PROP_BEHAVIOR, PROP_BEHAVIOR_STOP_RESUME_LAST_FRAME);
 	obs_data_set_default_int(settings, PROP_TIMEOUT, PROP_TIMEOUT_KEEP_CONTENT);
@@ -339,6 +346,7 @@ void ndi_source_getdefaults(obs_data_t *settings)
 	obs_data_set_default_int(settings, PROP_YUV_COLORSPACE, PROP_YUV_SPACE_BT709);
 	obs_data_set_default_int(settings, PROP_LATENCY, PROP_LATENCY_NORMAL);
 	obs_data_set_default_bool(settings, PROP_AUDIO, true);
+
 	obs_log(LOG_DEBUG, "-ndi_source_getdefaults(…)");
 }
 

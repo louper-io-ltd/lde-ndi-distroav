@@ -19,6 +19,19 @@ std::vector<std::string> NDIFinder::getNDISourceList(Callback callback)
 	return NDISourceList;
 }
 
+// NOTE:Louper: Addition.
+std::vector<std::string> NDIFinder::syncGetNDISourceList()
+{
+	retrieveNDISourceList();
+
+	{
+		std::lock_guard<std::mutex> lock(listMutex);
+		lastRefreshTime = std::chrono::steady_clock::now();
+		isRefreshing = false;
+		return NDISourceList;
+	}
+}
+
 void NDIFinder::refreshNDISourceList(Callback callback)
 {
 	retrieveNDISourceList();
