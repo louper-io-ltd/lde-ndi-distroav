@@ -436,22 +436,21 @@ void obs_module_unload(void)
 const NDIlib_v6 *load_ndilib()
 {
 	auto locations = QStringList();
+#ifndef __APPLE__
 	auto temp_path = QString(qgetenv(NDILIB_REDIST_FOLDER));
 	if (!temp_path.isEmpty()) {
 		locations << temp_path;
 	}
-#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
-	// Linux, MacOS
-	// https://github.com/DistroAV/DistroAV/blob/master/lib/ndi/NDI%20SDK%20Documentation.pdf
-	// "6.1 LOCATING THE LIBRARY
-	// ... the redistributable on MacOS is installed within `/usr/local/lib` ..."
-	// Flatpak install will look for the NDI lib in /app/plugins/DistroAV/extra/lib
-	locations << "/usr/lib";
-	locations << "/usr/lib64";
-	locations << "/usr/local/lib";
-#if defined(Q_OS_LINUX)
-	locations << "/app/plugins/DistroAV/extra/lib";
+#else
+	QString temp_path{};
 #endif
+#if defined(__linux__)
+	locations << "/app/lib";
+	locations << "/usr/local/lib";
+	locations << "/usr/lib";
+	locations << "/app/plugins/DistroAV/extra/lib";
+#elif defined(__APPLE__)
+    locations << "/Library/Application Support/Louper/NDI6";
 #endif
 	auto lib_path = QString();
 #if defined(Q_OS_LINUX)
