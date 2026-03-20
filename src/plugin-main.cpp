@@ -139,6 +139,8 @@ void showCriticalUnloadingMessageBoxDelayed(const QString &title, const QString 
 	auto newTitle = QString("%1 : %2").arg(PLUGIN_DISPLAY_NAME, title);
 
 	auto newMessage = message;
+	// NOTE:Louper: Disabled.
+#if 0
 	newMessage.remove(QRegularExpression("(\r?\n?<br>\r?\n?)+$"));
 	auto newMessageFormat = QRegularExpression("(</ol>|</ul>)$").match(newMessage).hasMatch() ? "%1%2"
 												  : "%1<br><br>%2";
@@ -147,6 +149,7 @@ void showCriticalUnloadingMessageBoxDelayed(const QString &title, const QString 
 			.arg(newMessage, QTStr("NDIPlugin.PluginCannotContinueAndWillBeUnloaded")
 						 .arg(PLUGIN_DISPLAY_NAME, rehostUrl(PLUGIN_REDIRECT_REPORT_BUG_URL),
 						      rehostUrl(PLUGIN_REDIRECT_UNINSTALL_URL)));
+#endif
 	QTimer::singleShot(milliseconds, [newTitle, newMessage] {
 		auto dlg = new QMessageBox(QMessageBox::Critical, newTitle, newMessage, QMessageBox::Ok);
 #if defined(Q_OS_MACOS)
