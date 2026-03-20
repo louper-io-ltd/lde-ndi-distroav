@@ -19,9 +19,9 @@
 
 int LOG_LEVEL = 300; // util/base.h LOG_INFO
 
-const char *PLUGIN_NAME = "@CMAKE_PROJECT_NAME@";
-const char *PLUGIN_DISPLAY_NAME = "@PLUGIN_DISPLAY_NAME@";
-const char *PLUGIN_VERSION = "@CMAKE_PROJECT_VERSION@";
+const char *PLUGIN_NAME = "lde-distroav";
+const char *PLUGIN_DISPLAY_NAME = "lde-distroav";
+const char *PLUGIN_VERSION = "1.0";
 
 // This is here instead of plugin-support.h to void linkage errors.
 extern void blogva(int log_level, const char *format, va_list args);
