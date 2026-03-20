@@ -282,11 +282,15 @@ bool obs_module_load(void)
 #endif
 	if (!ndiLib) {
 		auto title = Str("NDIPlugin.LibError.Title");
+		// NOTE:Louper: Changed.
+		auto message = QString{"NDI™ Runtime not found.<br><br>Please run the LDE installer and install \"NDI Support for LDE\"."};
+#if 0
 		auto message = "Error-401: " + QTStr("NDIPlugin.LibError.Message") + "<br>";
 #ifdef NDI_OFFICIAL_REDIST_URL
 		message += makeLink(NDI_OFFICIAL_REDIST_URL);
 #else
 		message += makeLink(PLUGIN_REDIRECT_NDI_REDIST_URL);
+#endif
 #endif
 		obs_log(LOG_ERROR, "ERR-401 - NDI library failed to load with message: '%s'", QT_TO_UTF8(message));
 		obs_log(LOG_DEBUG, "obs_module_load: ERROR - load_ndilib() failed; message=%s", QT_TO_UTF8(message));
@@ -322,10 +326,19 @@ bool obs_module_load(void)
 			PLUGIN_MIN_NDI_VERSION, ndiLib->version());
 
 		auto title = "NDI Library version not supported";
+		// NOTE:Louper: Changed.
+		auto message = QString{"Bad NDI™ Runtime version.<br>"}
+			+ "<br>"
+			+ "Required version: " + QTStr(PLUGIN_MIN_NDI_VERSION) + "<br>"
+			+ "Detected version: " + QT_TO_UTF8(ndi_version_short) + "<br>"
+			+ "<br>"
+			+ "Please run the LDE installer and install \"NDI Support for LDE\".";
+#if 0
 		auto message = "Error-425: Plugin requires NDI " + QTStr(PLUGIN_MIN_NDI_VERSION) +
 			       " or higher <br> <br> Version detected: " + QT_TO_UTF8(ndi_version_short) +
 			       "<br> Get the latest NDI library at: <br>";
 		message += makeLink(PLUGIN_REDIRECT_NDI_REDIST_URL);
+#endif
 		showCriticalUnloadingMessageBoxDelayed(title, message);
 		return false;
 	}
