@@ -17,6 +17,8 @@
 
 #pragma once
 
+// NOTE:Louper: Disabled.
+#if 0
 #include "ui_update.h"
 
 #include <QJsonDocument>
@@ -58,3 +60,4 @@ typedef std::function<bool(const PluginUpdateInfo &pluginUpdateInfo)> UserReques
 
 void updateCheckStop();
 bool updateCheckStart(UserRequestCallback userRequestCallback = nullptr);
+#endif // NOTE:Louper: End of disabled.

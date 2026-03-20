@@ -42,6 +42,8 @@ OutputSettings::OutputSettings(QWidget *parent) : QDialog(parent), ui(new Ui::Ou
 					 Str("NDIPlugin.OutputSettings.TextCopiedToClipboard"));
 	});
 
+	// NOTE:Louper: Disabled.
+#if 0
 	connect(ui->pushButtonCheckForUpdate, &QPushButton::clicked, [this]() {
 		// Whew! QProgressDialog is ugly on Windows!
 		// TODO: Write our own.
@@ -118,6 +120,7 @@ If you are running a local build, don't forget to add your build info to the upd
 			progressDialog->deleteLater();
 		}
 	});
+#endif // NOTE:Louper: End of disabled.
 
 	auto ndiVersionText = QString(ndiLib->version());
 	ui->labelNdiVersion->setText(makeLink("#", QT_TO_UTF8(ndiVersionText)));

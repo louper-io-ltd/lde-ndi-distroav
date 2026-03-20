@@ -29,6 +29,8 @@ Inspiration(s):
 * https://github.com/occ-ai/obs-backgroundremoval/blob/main/src/update-checker/github-utils.cpp#L13
  */
 
+ // NOTE:Louper: Disabled.
+#if 0
 #include "update.h"
 
 #include "plugin-main.h"
@@ -604,3 +606,4 @@ bool updateCheckStart(UserRequestCallback userRequestCallback)
 	obs_log(LOG_DEBUG, "-%s", QT_TO_UTF8(methodSignature));
 	return true;
 }
+#endif // NOTE:Louper: End of disabled.

@@ -237,6 +237,8 @@ bool obs_module_load(void)
 
 	Config::Initialize();
 
+	// NOTE:Louper: Disabled.
+#if 0
 	// Check if the old version of the plugin is installed
 	if (is_obsndi_installed()) {
 		obs_log(LOG_ERROR, "ERR-403 - OBS-NDI is detected and needs to be uninstalled before %s can work.",
@@ -266,6 +268,7 @@ bool obs_module_load(void)
 		return false;
 	}
 	obs_log(LOG_DEBUG, "obs_module_load: Minimum OBS version met. Continuing...");
+#endif // NOTE:Louper: End of disabled.
 
 	// Check if the NDI SDK is installed & compatible
 
@@ -388,7 +391,10 @@ void obs_module_post_load(void)
 {
 	obs_log(LOG_DEBUG, "+obs_module_post_load()");
 
+	// NOTE:Louper: Disabled.
+#if 0
 	updateCheckStart();
+#endif // NOTE:Louper: End of disabled.
 
 	obs_log(LOG_DEBUG, "-obs_module_post_load()");
 }
@@ -397,7 +403,10 @@ void obs_module_unload(void)
 {
 	obs_log(LOG_DEBUG, "+obs_module_unload()");
 
+	// NOTE:Louper: Disabled.
+#if 0
 	updateCheckStop();
+#endif // NOTE:Louper: End of disabled.
 
 	if (ndiLib) {
 		ndiLib->destroy();
