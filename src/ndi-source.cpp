@@ -313,6 +313,8 @@ obs_properties_t *ndi_source_getproperties(void *data)
 
 	obs_properties_add_bool(props, PROP_AUDIO, obs_module_text("NDIPlugin.SourceProps.Audio"));
 
+	// NOTE:Louper: Disabled.
+#if 0
 	obs_properties_t *group_ptz = obs_properties_create();
 	obs_properties_add_float_slider(group_ptz, PROP_PAN, obs_module_text("NDIPlugin.SourceProps.Pan"), -1.0, 1.0,
 					0.001);
@@ -322,6 +324,7 @@ obs_properties_t *ndi_source_getproperties(void *data)
 					0.001);
 	obs_properties_add_group(props, PROP_PTZ, obs_module_text("NDIPlugin.SourceProps.PTZ"), OBS_GROUP_CHECKABLE,
 				 group_ptz);
+#endif // NOTE:Louper: End of disabled.
 
 	obs_log(LOG_DEBUG, "-ndi_source_getproperties(…)");
 
