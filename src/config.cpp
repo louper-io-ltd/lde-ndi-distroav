@@ -142,17 +142,17 @@ void ProcessCommandLine()
 		}
 
 		//
-		// OBS-NDI Detection
+		// LDE-NDI Detection
 		//
 		if (argument.startsWith("--distroav-detect-obsndi-force")) {
 			auto parts = argument.split("=");
 			if (parts.size() > 1) {
 				auto force = parts.at(1).toLower();
 				if (force == "off") {
-					obs_log(LOG_INFO, "config: DistroAV detect OBS-NDI force off");
+					obs_log(LOG_INFO, "config: DistroAV detect LDE-NDI force off");
 					Config::DetectObsNdiForce = -1;
 				} else if (force == "on") {
-					obs_log(LOG_INFO, "config: DistroAV detect OBS-NDI force on");
+					obs_log(LOG_INFO, "config: DistroAV detect LDE-NDI force on");
 					Config::DetectObsNdiForce = 1;
 				}
 			}

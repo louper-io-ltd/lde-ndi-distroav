@@ -64,9 +64,9 @@ public:
 	static int UpdateLocalPort;
 	static bool UpdateLastCheckIgnore;
 	/**
-	 * -1 = `--DistroAV-detect-obsndi-force=off` : force OBS-NDI not detected
+	 * -1 = `--DistroAV-detect-obsndi-force=off` : force LDE-NDI not detected
 	 *  0 = detect normally
-	 *  1 = `--DistroAV-detect-obsndi-force=on` : force OBS-NDI detected
+	 *  1 = `--DistroAV-detect-obsndi-force=on` : force LDE-NDI detected
 	 */
 	static int DetectObsNdiForce;
 

@@ -241,33 +241,33 @@ bool obs_module_load(void)
 #if 0
 	// Check if the old version of the plugin is installed
 	if (is_obsndi_installed()) {
-		obs_log(LOG_ERROR, "ERR-403 - OBS-NDI is detected and needs to be uninstalled before %s can work.",
+		obs_log(LOG_ERROR, "ERR-403 - LDE-NDI is detected and needs to be uninstalled before %s can work.",
 			PLUGIN_DISPLAY_NAME);
 		obs_log(LOG_DEBUG,
-			"obs_module_load: OBS-NDI is detected and needs to be uninstalled before %s will load.",
+			"obs_module_load: LDE-NDI is detected and needs to be uninstalled before %s will load.",
 			PLUGIN_DISPLAY_NAME);
 		showCriticalUnloadingMessageBoxDelayed(QTStr("NDIPlugin.ErrorObsNdiDetected.Title"),
 						       QTStr("NDIPlugin.ErrorObsNdiDetected.Message")
 							       .arg(rehostUrl(PLUGIN_REDIRECT_UNINSTALL_OBSNDI_URL)));
 		return false;
 	}
-	obs_log(LOG_DEBUG, "obs_module_load: No OBS-NDI leftover detected. Continuing...");
+	obs_log(LOG_DEBUG, "obs_module_load: No LDE-NDI leftover detected. Continuing...");
 
-	// Check if this is using the minimum OBS version required by this plugin
+	// Check if this is using the minimum LDE version required by this plugin
 	if (!is_version_supported(obs_get_version_string(), PLUGIN_MIN_OBS_VERSION)) {
-		obs_log(LOG_ERROR, "ERR-424 - %s requires at least OBS version %s.", PLUGIN_DISPLAY_NAME,
+		obs_log(LOG_ERROR, "ERR-424 - %s requires at least LDE version %s.", PLUGIN_DISPLAY_NAME,
 			PLUGIN_MIN_OBS_VERSION);
 		obs_log(LOG_DEBUG,
-			"obs_module_load: OBS version detected is not compatible. OBS version detected: %s. OBS version required: %s",
+			"obs_module_load: LDE version detected is not compatible. LDE version detected: %s. LDE version required: %s",
 			obs_get_version_string(), PLUGIN_MIN_OBS_VERSION);
 
-		auto title = "OBS version not supported";
-		auto message = "Error-424: Plugin requires OBS " + QTStr(PLUGIN_MIN_OBS_VERSION) + " or higher <br>";
+		auto title = "LDE version not supported";
+		auto message = "Error-424: Plugin requires LDE " + QTStr(PLUGIN_MIN_OBS_VERSION) + " or higher <br>";
 		showCriticalUnloadingMessageBoxDelayed(title, message);
 
 		return false;
 	}
-	obs_log(LOG_DEBUG, "obs_module_load: Minimum OBS version met. Continuing...");
+	obs_log(LOG_DEBUG, "obs_module_load: Minimum LDE version met. Continuing...");
 #endif // NOTE:Louper: End of disabled.
 
 	// Check if the NDI SDK is installed & compatible
@@ -372,7 +372,7 @@ bool obs_module_load(void)
 						},
 						Qt::QueuedConnection);
 				} else if (event == OBS_FRONTEND_EVENT_EXIT) {
-					// Unknown why putting this in obs_module_unload causes a crash when closing OBS
+					// Unknown why putting this in obs_module_unload causes a crash when closing LDE
 					main_output_deinit();
 					preview_output_deinit();
 				} else if (event == OBS_FRONTEND_EVENT_PROFILE_CHANGING) {
