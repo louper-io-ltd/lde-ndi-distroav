@@ -42,6 +42,7 @@
 #define PROP_PAN "ndi_pan"
 #define PROP_TILT "ndi_tilt"
 #define PROP_ZOOM "ndi_zoom"
+#define PROP_LDE_ADVANCED "ndi_lde_advanced"
 
 #define PROP_BW_UNDEFINED -1
 #define PROP_BW_HIGHEST 0
@@ -211,6 +212,45 @@ const char *ndi_source_getname(void *)
 	return obs_module_text("NDIPlugin.NDISourceName");
 }
 
+static auto LdeAreAdvancedPropertiesVisible(obs_properties_t *props) -> bool
+{
+    auto bandwidthProperty = obs_properties_get(props, PROP_BANDWIDTH);
+    return obs_property_visible(bandwidthProperty);
+}
+
+static auto LdeSetAdvancedPropertiesVisible(obs_properties_t *props, bool visible) -> void
+{
+    auto bandwidthProperty = obs_properties_get(props, PROP_BANDWIDTH);
+    auto syncProperty = obs_properties_get(props, PROP_SYNC);
+    auto framesyncProperty = obs_properties_get(props, PROP_FRAMESYNC);
+    auto hwAccelProperty = obs_properties_get(props, PROP_HW_ACCEL);
+    auto fixAlphaProperty = obs_properties_get(props, PROP_FIX_ALPHA);
+    auto yuwRangeProperty = obs_properties_get(props, PROP_YUV_RANGE);
+    auto yuwColorspaceProperty = obs_properties_get(props, PROP_YUV_COLORSPACE);
+    auto latencyProperty = obs_properties_get(props, PROP_LATENCY);
+    auto audioProperty = obs_properties_get(props, PROP_AUDIO);
+
+    obs_property_set_visible(bandwidthProperty, visible);
+    obs_property_set_visible(syncProperty, visible);
+    obs_property_set_visible(framesyncProperty, visible);
+    obs_property_set_visible(hwAccelProperty, visible);
+    obs_property_set_visible(fixAlphaProperty, visible);
+    obs_property_set_visible(yuwRangeProperty, visible);
+    obs_property_set_visible(yuwColorspaceProperty, visible);
+    obs_property_set_visible(latencyProperty, visible);
+    obs_property_set_visible(audioProperty, visible);
+
+    const char* buttonText{};
+    if (visible) {
+        buttonText = obs_module_text("NDIPlugin.LdeHideAdvanced");
+    } else {
+        buttonText = obs_module_text("NDIPlugin.LdeShowAdvanced");
+    }
+
+    auto ldeAdvancedProperty = obs_properties_get(props, PROP_LDE_ADVANCED);
+    obs_property_set_description(ldeAdvancedProperty, buttonText);
+}
+
 obs_properties_t *ndi_source_getproperties(void *data)
 {
 	auto s = (ndi_source_t *)data;
@@ -266,8 +306,10 @@ obs_properties_t *ndi_source_getproperties(void *data)
 		obs_property_t *yuv_range = obs_properties_get(props_, PROP_YUV_RANGE);
 		obs_property_t *yuv_colorspace = obs_properties_get(props_, PROP_YUV_COLORSPACE);
 
-		obs_property_set_visible(yuv_range, !is_audio_only);
-		obs_property_set_visible(yuv_colorspace, !is_audio_only);
+		auto yuvVisible = LdeAreAdvancedPropertiesVisible(props_) && (!is_audio_only);
+
+		obs_property_set_visible(yuv_range, yuvVisible);
+		obs_property_set_visible(yuv_colorspace, yuvVisible);
 
 		return true;
 	});
@@ -325,6 +367,19 @@ obs_properties_t *ndi_source_getproperties(void *data)
 	obs_properties_add_group(props, PROP_PTZ, obs_module_text("NDIPlugin.SourceProps.PTZ"), OBS_GROUP_CHECKABLE,
 				 group_ptz);
 #endif // NOTE:Louper: End of disabled.
+
+	obs_properties_add_button2(
+		props, PROP_LDE_ADVANCED, "",
+		[](obs_properties_t * internalProps, obs_property_t *, void *) {
+            auto oldVisible = LdeAreAdvancedPropertiesVisible(internalProps);
+            auto newVisible = !oldVisible;
+
+            LdeSetAdvancedPropertiesVisible(internalProps, newVisible);
+			return true;
+		},
+		nullptr);
+
+    LdeSetAdvancedPropertiesVisible(props, false);
 
 	obs_log(LOG_DEBUG, "-ndi_source_getproperties(…)");
 
