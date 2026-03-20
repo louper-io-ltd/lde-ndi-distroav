@@ -59,7 +59,7 @@
 #		endif // PROCESSINGNDILIB_EXPORTS
 #	else // _WIN32
 #		ifdef __APPLE__
-#			define NDILIB_LIBRARY_NAME  "libndi.dylib"
+#			define NDILIB_LIBRARY_NAME  "libndi-6-lde.dylib"
 #			define NDILIB_REDIST_FOLDER "NDI_RUNTIME_DIR_V6"
 #			define NDILIB_REDIST_URL    "http://ndi.link/NDIRedistV6Apple"
 #		else // __APPLE__
