@@ -13,6 +13,7 @@
 !.gitignore
 !buildspec.json
 !CMakeLists.txt
+!CMakeLists-ORIG.txt
 !CMakePresets.json
 !LICENSE
 !README.md
