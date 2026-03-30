@@ -8,7 +8,7 @@
 !/data
 !/assets
 !/src
-!.clang-format
+!.clang-format*
 !.gersemirc
 !.gitignore
 !buildspec.json
