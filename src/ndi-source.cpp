@@ -17,6 +17,7 @@
 
 #include "plugin-main.h"
 #include "ndi-finder.h"
+#include "obs.hpp"
 
 #include <util/platform.h>
 #include <util/threading.h>
@@ -72,6 +73,9 @@
 #define PROP_LATENCY_NORMAL 0
 #define PROP_LATENCY_LOW 1
 #define PROP_LATENCY_LOWEST 2
+
+// NOTE:Louper: Forward declaration.
+void ndi_source_update(void *data, obs_data_t *settings);
 
 typedef struct ptz_t {
 	bool enabled;
@@ -261,19 +265,51 @@ obs_properties_t *ndi_source_getproperties(void *data)
 	obs_property_t *source_list = obs_properties_add_list(props, PROP_SOURCE,
 							      obs_module_text("NDIPlugin.SourceProps.SourceName"),
 							      OBS_COMBO_TYPE_EDITABLE, OBS_COMBO_FORMAT_STRING);
-	NDIFinder finder;
+
 	// Create a callback that is called when the NDI source list is complete
-	auto finder_callback = [source_list, s](void *ndi_names) {
-		auto ndi_sources = (std::vector<std::string> *)ndi_names;
-		for (auto &source : *ndi_sources) {
+	auto finder_callback = [source_list, s, data](Lde::NdiSourceList ndi_sources) {
+		if (!s->obs_source) {
+#ifndef NDEBUG
+			obs_log(LOG_DEBUG, "Louper: ndi_source_getproperties: Source is gone, ignoring");
+#endif
+			return;
+		}
+
+#ifndef NDEBUG
+		obs_log(LOG_DEBUG, "Louper: ndi_source_getproperties: finder_callback: BEGIN");
+#endif
+
+		for (auto &source : ndi_sources) {
 			obs_property_list_add_string(source_list, source.c_str(), source.c_str());
 		}
 		obs_source_update_properties(s->obs_source);
+
+#ifndef NDEBUG
+                obs_log(LOG_DEBUG, "Louper: ndi_source_getproperties: finder_callback: source count: %d", (int)ndi_sources.size());
+#endif
+
+		OBSDataAutoRelease callbackSettings = obs_source_get_settings(s->obs_source);
+
+                auto currentSourceNameQ = obs_data_get_string(callbackSettings, PROP_SOURCE);
+		auto currentSourceNameEmpty = ((!currentSourceNameQ) || ('\0' == currentSourceNameQ[0]));
+		//
+		if (currentSourceNameEmpty && !ndi_sources.empty()) {
+			auto firstSourceName = ndi_sources.at(0).c_str();
+#ifndef NDEBUG
+                        obs_log(LOG_DEBUG, "Louper: ndi_source_getproperties: finder_callback: firstSourceName: %s", firstSourceName);
+#endif
+                        obs_data_set_string(callbackSettings, PROP_SOURCE, firstSourceName);
+			ndi_source_update(data, /*settings*/ callbackSettings);
+			obs_source_lde_update_old_settings_from_current_settings(s->obs_source);
+		}
+
+#ifndef NDEBUG
+		obs_log(LOG_DEBUG, "Louper: ndi_source_getproperties: finder_callback: END");
+#endif
 	};
-	auto ndi_sources = finder.getNDISourceList(finder_callback);
-	for (auto &source : ndi_sources) {
-		obs_property_list_add_string(source_list, source.c_str(), source.c_str());
-	}
+	//
+	// NOTE: This function (ndi_source_getproperties()) is called when the source is being opened, and upon obs_source_update_properties() which we call from the callback. Thus we have to pass the source UUID to avoid receiving the callback for the source more that once (which would lead to an unstopping sequence of ndi_source_getproperties() invocations).
+	Lde::FetchNdiSourceList(obs_source_get_uuid(s->obs_source), finder_callback);
 
 	obs_property_t *behavior_list = obs_properties_add_list(props, PROP_BEHAVIOR,
 								obs_module_text("NDIPlugin.SourceProps.Behavior"),
@@ -389,12 +425,6 @@ obs_properties_t *ndi_source_getproperties(void *data)
 void ndi_source_getdefaults(obs_data_t *settings)
 {
 	obs_log(LOG_DEBUG, "+ndi_source_getdefaults(…)");
-
-	auto ndi_sources = NDIFinder::syncGetNDISourceList();
-	if (!ndi_sources.empty()) {
-		const char* firstSourceName = ndi_sources.at(0).c_str();
-		obs_data_set_default_string(settings, PROP_SOURCE, firstSourceName);
-	}
 
 	obs_data_set_default_int(settings, PROP_BANDWIDTH, PROP_BW_HIGHEST);
 	obs_data_set_default_int(settings, PROP_BEHAVIOR, PROP_BEHAVIOR_STOP_RESUME_LAST_FRAME);

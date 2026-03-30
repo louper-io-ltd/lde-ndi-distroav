@@ -1,24 +1,14 @@
 #pragma once
-#include "plugin-main.h"
-#include <vector>
-#include <string>
-#include <thread>
-#include <mutex>
+
 #include <functional>
-#include <chrono>
-#include <Processing.NDI.Lib.h>
+#include <string>
+#include <vector>
 
-class NDIFinder {
-public:
-	using Callback = std::function<void(void *)>;
-	static std::vector<std::string> getNDISourceList(Callback callback);
-	static std::vector<std::string> syncGetNDISourceList();
+namespace Lde {
 
-private:
-	static std::vector<std::string> NDISourceList;
-	static std::chrono::time_point<std::chrono::steady_clock> lastRefreshTime;
-	static std::mutex listMutex;
-	static bool isRefreshing;
-	static void refreshNDISourceList(Callback callback);
-	static void retrieveNDISourceList();
-};
+using NdiSourceList = std::vector<std::string>;
+using NdiCallback = std::function<void(std::vector<std::string> sourceList)>;
+
+auto FetchNdiSourceList(const char* obsSourceUuid, NdiCallback callback) -> void;
+
+} // namespace Lde
