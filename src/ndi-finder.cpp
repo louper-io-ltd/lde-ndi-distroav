@@ -164,8 +164,8 @@ auto FetchNdiSourceList(const char* /*obsSourceUuid*/ obsSourceUuidCString, NdiC
     std::string obsSourceUuidStdString{obsSourceUuidCString};
 
     sPendingCallbackItems.push_back(CallbackItem{
-        .obsSourceUuid = obsSourceUuidStdString,
-        .callback = std::move(callback)});
+        /*obsSourceUuid*/ obsSourceUuidStdString,
+        /*callback*/ std::move(callback)});
 
     if (sLastObsSourceUuidQe != obsSourceUuidStdString) {
         sLastObsSourceUuidQe = obsSourceUuidStdString;
